@@ -1,0 +1,132 @@
+---
+import Icon from "./Icon.astro";
+
+const { src, alt = "", class: className = "", style = "" } = Astro.props;
+---
+
+<style>
+  .zoomable-img {
+    cursor: zoom-in;
+    transition: box-shadow 0.2s;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+  }
+  .zoom-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20000;
+    animation: fadeIn 0.2s;
+    margin: 0 !important;
+    cursor: zoom-out;
+    /* overflow: auto;
+    overscroll-behavior: contain; */
+  }
+  .close-button {
+    position: absolute;
+    top: 30px;
+    right: 50px;
+    color: white;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    transition: color 0.1s;
+    &:hover {
+      color: var(--gray-200);
+    }
+  }
+  .zoomed-img {
+    max-width: 90vw;
+    height: 90vh;
+    border-radius: 12px;
+    box-shadow: 0 4px 32px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s;
+    /* cursor: zoom-in; */
+  }
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+</style>
+
+<image-zoomable>
+  <img
+    id="zoomable-img"
+    src={src}
+    alt={alt}
+    class={`zoomable-img ${className}`}
+    style={style}
+    loading="lazy"
+  />
+  <div
+    id="zoom-overlay"
+    class="zoom-overlay"
+    style="display:none"
+    tabindex="0"
+    aria-label="Close image zoom"
+  >
+    <img id="zoomed-img" src={src} alt={alt} class="zoomed-img" />
+    <div id="close-button" class="close-button">
+      <Icon icon="x" size="30" />
+    </div>
+  </div>
+</image-zoomable>
+
+<script type="module">
+  class ImageZoomable extends HTMLElement {
+    connectedCallback() {
+      const img = this.querySelector("#zoomable-img");
+      const overlay = this.querySelector("#zoom-overlay");
+      const closeButton = this.querySelector("#close-button");
+      const zoomedImg = this.querySelector("#zoomed-img");
+      if (img && overlay && closeButton) {
+        img.addEventListener("click", () => {
+          overlay.style.display = "flex";
+          document.body.style.overflow = "hidden";
+          overlay.focus();
+        });
+        overlay.addEventListener("click", () => {
+          overlay.style.display = "none";
+          document.body.style.overflow = "";
+        });
+
+        // On zoomed image click, zoom in and out even more
+        // zoomedImg.addEventListener("click", (e) => {
+        //   e.stopPropagation();
+        //   if (zoomedImg.style.transform === "scale(1.8)") {
+        //     zoomedImg.style.transform = "scale(1)";
+        //     zoomedImg.style.cursor = "zoom-in";
+        //   } else {
+        //     zoomedImg.style.transform = "scale(1.8)";
+        //     zoomedImg.style.cursor = "zoom-out";
+        //   }
+        // });
+        overlay.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            overlay.style.display = "none";
+            document.body.style.overflow = "";
+          }
+        });
+        closeButton.addEventListener("click", (e) => {
+          e.stopPropagation();
+          overlay.style.display = "none";
+          document.body.style.overflow = "";
+        });
+      }
+    }
+  }
+
+  if (!customElements.get("image-zoomable")) {
+    customElements.define("image-zoomable", ImageZoomable);
+  }
+</script>

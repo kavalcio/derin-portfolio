@@ -1,0 +1,39 @@
+---
+import ImageZoomable from "../../components/ImageZoomable.astro";
+import WorkWrapper from "../../components/WorkWrapper.astro";
+
+const DATA = {
+  title: "American Express - Live Life in the Express Lane",
+  description:
+    "It's well known that American Express cards are quite exclusive but do people know about all the benefits?",
+  tags: ["Copywriting", "Advertising"],
+};
+---
+
+<WorkWrapper title={DATA.title} description={DATA.description} tags={DATA.tags}>
+  <p>
+    or. Donec laoreet posuere malesuada. Curabitur nec mi tempor, placerat leo
+    sit amet, tincidunt est. Qui placerat leo sit amet, tincidunt est. Qui
+    placerat leo sit amet, tincidunt est. Qui placerat leo sit amet, tincidunt
+    est. Qui
+  </p>
+  <div class="image-row">
+    <ImageZoomable src={"/assets/amex-1.png"} />
+    <ImageZoomable src={"/assets/amex-2.png"} />
+    <ImageZoomable src={"/assets/amex-3.png"} />
+  </div>
+  <p>
+    t et mauris ut mi dapibus semper. Curabitur tortor justo, efficitur sit amet
+    pretium cursus, porta eget odio. Cras ac venenatis dolor. Donec laoreet
+    posuere malesuada. Curabitur nec mi tempor, placerat leo sit amet, tincidunt
+    est. Qui
+  </p>
+
+  <style>
+    .image-row {
+      display: flex;
+      flex-direction: row;
+      gap: 1rem;
+    }
+  </style>
+</WorkWrapper>

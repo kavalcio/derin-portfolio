@@ -1,0 +1,35 @@
+---
+import ImageZoomable from "../../components/ImageZoomable.astro";
+import WorkWrapper from "../../components/WorkWrapper.astro";
+
+const DATA = {
+  title: "Spotify",
+  description: "Yeah man",
+  tags: ["Copywriting", "Advertising"],
+};
+---
+
+<WorkWrapper title={DATA.title} description={DATA.description} tags={DATA.tags}>
+  <p>
+    AAAor. Donec laoreet posuere malesuada. Curabitur nec mi tempor, placerat
+    leo sit ame leo sit amet, tincidunt est. Qui placerat leo sit amet,
+    tincidunt est. Qui
+  </p>
+  <div class="image-row">
+    <ImageZoomable src={"/assets/amex-1.png"} />
+    <ImageZoomable src={"/assets/amex-1.png"} />
+    <ImageZoomable src={"/assets/amex-1.png"} />
+    <ImageZoomable src={"/assets/amex-1.png"} />
+    <ImageZoomable src={"/assets/amex-1.png"} />
+    <ImageZoomable src={"/assets/amex-1.png"} />
+  </div>
+  <p>t et m</p>
+</WorkWrapper>
+
+<style>
+  .image-row {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+  }
+</style>

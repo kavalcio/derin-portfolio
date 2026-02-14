@@ -1,0 +1,58 @@
+---
+import { getCollection } from "astro:content";
+import ContactCTA from "../components/ContactCTA.astro";
+import Grid from "../components/Grid.astro";
+import Hero from "../components/Hero.astro";
+import PortfolioPreview from "../components/PortfolioPreview.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const projects = [
+  {
+    title: "American Express",
+    slug: "amex",
+    img: "/assets/amex-cover.png",
+  },
+  {
+    title: "Spotify",
+    slug: "spotify",
+    img: "/assets/spotify.png",
+  },
+  {
+    title: "Fanta",
+    slug: "fanta",
+    img: "/assets/fanta.jpg",
+  },
+  {
+    title: "Headspace",
+    slug: "headspace",
+    img: "/assets/headspace.png",
+  },
+  {
+    title: "Xbox",
+    slug: "xbox",
+    img: "/assets/xbox.png",
+  },
+];
+---
+
+<BaseLayout>
+  <div class="stack gap-20">
+    <main class="wrapper stack gap-8">
+      <Hero
+        title="My Work"
+        tagline="See my most recent projects below to get an idea of my past experience."
+        align="start"
+      />
+      <Grid>
+        {
+          projects.map((project) => (
+            <li>
+              <PortfolioPreview {...project} />
+            </li>
+          ))
+        }
+      </Grid>
+    </main>
+    <!-- <ContactCTA /> -->
+  </div>
+</BaseLayout>
